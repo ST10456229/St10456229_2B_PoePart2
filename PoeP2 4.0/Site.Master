@@ -1,0 +1,67 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="PoeP2_4._0.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - My ASP.NET Application</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" /> 
+    
+</head>
+<body>
+    <form runat="server">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/">Claim System</a>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About.aspx">About</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact.aspx">Contact</a></li>
+
+                        <asp:PlaceHolder ID="phLecturerNav" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/LecturerPage.aspx">Lecturer Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ClaimPage.aspx">Submit Claim</a></li>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/TrackClaim.aspx">Track Claims</a></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phCoordinatorNav" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ProgrammeCoordinatorPage.aspx">Coordinator Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ApprovalPageCoordinator.aspx">Verify Claims</a></li>
+                        </asp:PlaceHolder>
+                        
+                        <asp:PlaceHolder ID="phManagerNav" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ProgrammeManagerPage.aspx">Manager Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ApprovalPageManager.aspx">Approve Claims</a></li>
+                        </asp:PlaceHolder>
+                    </ul>
+                    
+                    <ul class="navbar-nav ms-auto">
+                        <asp:PlaceHolder ID="phLoginLink" runat="server">
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Login.aspx">Login 🔑</a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phLogoutLink" runat="server" Visible="false">
+                            <li class="nav-item"><asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="nav-link">Logout</asp:LinkButton></li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                </footer>
+        </div>
+    </form>
+    </body>
+</html>
